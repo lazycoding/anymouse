@@ -1,0 +1,42 @@
+# Local build outputs and SDK-managed artifacts.
+build/
+out/
+**/build/
+**/.dart_tool/
+**/ephemeral/
+**/.plugin_symlinks/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/windows/flutter/generated_plugin_registrant.*
+**/windows/flutter/generated_plugins.cmake
+**/pubspec_overrides.yaml
+packages/**/pubspec.lock
+**/coverage/
+CMakeUserPresets.json
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.log
+
+# Prototype browser profile contains local browser state; never commit it.
+**/.browser-review/
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Local certificates, credentials and private configuration.
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+.popo.json

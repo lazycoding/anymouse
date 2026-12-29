@@ -1,0 +1,2 @@
+add_executable(anymouse_agent main.cpp)
+target_link_libraries(anymouse_agent PRIVATE anymouse_core)
