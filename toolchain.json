@@ -1,0 +1,19 @@
+{
+  "flutter": {
+    "channel": "stable",
+    "version": "3.50.4",
+    "dartVersion": "3.14.4",
+    "revision": "fd84ba6db81a704a5cc59ea539c3ecc244c930b3",
+    "releaseDate": "2026-12-21T22:07:13.402813Z",
+    "manifestUrl": "https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json",
+    "archive": "stable/windows/flutter_windows_3.50.4-stable.zip",
+    "sha256": "e0a7cffff696d6ecb906d4d67b1366a2b35889927f833c47aa994266693bece2"
+  },
+  "sdkRoot": "D:\\SDKs",
+  "cacheRoot": "D:\\cache",
+  "updatePolicy": {
+    "channel": "stable",
+    "checkMode": "manual",
+    "upgrade": "Install side by side, validate, then update the project pin."
+  }
+}

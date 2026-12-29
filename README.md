@@ -38,18 +38,30 @@ ctest --preset native-debug
 
 ## Flutter 开发
 
-需要已配置 Windows 桌面开发环境的 Flutter 稳定版。`pubspec.yaml` 声明的是最低语法兼容范围，发布所用 SDK 须经 M0 验证后固定。最低 Windows 版本的实际兼容性尚未验证。
+项目跟随官方 stable 通道，当前固定 **Flutter 3.50.4 / Dart 3.14.4**。版本、官方修订号和下载校验值见 [toolchain.json](toolchain.json)，轻量版本标识见 [.flutter-version](.flutter-version)。最低 Windows 版本的实际兼容性仍需真机验证。
+
+SDK 根目录为 `D:\SDKs`，缓存根目录为 `D:\cache`。安装脚本默认选择项目固定版本，校验官方 SHA-256 后并行安装，不覆盖其他 SDK。
 
 ```powershell
+.\scripts\flutter-sdk.ps1 -Action Install -SetUserEnvironment
+. .\scripts\flutter-env.ps1
+```
+
+```powershell
+. .\scripts\flutter-env.ps1
 flutter doctor -v
 .\scripts\check.ps1 -IncludeFlutter
 cd apps\anymouse_desktop
 flutter run -d windows
 ```
 
-`check.ps1` 默认只验证 C++。附加 `-IncludeFlutter` 时解析本地插件依赖并运行 Flutter 分析、Widget 测试和 Windows Debug 构建。Flutter SDK 由开发者安装；脚本不会安装 SDK 或修改系统配置。
+`check.ps1` 默认只验证 C++。附加 `-IncludeFlutter` 时自动选择固定 SDK，检查版本和格式、解析本地插件依赖并运行 Flutter 分析、测试和 Windows Debug 构建。验证脚本不安装 SDK；安装操作由 `flutter-sdk.ps1 -Action Install` 显式执行。
 
-Flutter 生成的缓存和插件注册文件不提交。应用解析依赖后的 `pubspec.lock` 应纳入后续提交，以锁定实际测试的依赖。
+Flutter 生成的缓存和插件注册文件不提交。应用已生成 `pubspec.lock`，与源码一起纳入版本管理，以锁定实际测试的依赖。
+
+本机已通过 Flutter 3.50.4 的平台插件/应用分析、4 项 Dart/Widget 测试、Windows Debug 构建及窗口启动检查。C++ 核心构建及 17 条输入策略断言也已通过。真实跨设备控制和 Win10 1809 兼容性仍需 M0 真机验证。
+
+按需手动检查官方 stable，升级前运行完整验证，旧版 SDK 保留用于回退。目录和升级步骤见 [Flutter 工具链维护](docs/flutter-toolchain.md)。
 
 ## 开发约束
 

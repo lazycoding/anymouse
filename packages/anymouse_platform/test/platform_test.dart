@@ -17,8 +17,8 @@ void main() {
       expect(call.method, 'getCapabilities');
       return <String, Object>{'platform': 'windows'};
     });
-    final result =
-        await const MethodChannelAnymousePlatform().getCapabilities();
+    final result = await const MethodChannelAnymousePlatform()
+        .getCapabilities();
     expect(result.platform, 'windows');
     expect(result.agentConnected, isFalse);
     expect(result.canCapture, isFalse);

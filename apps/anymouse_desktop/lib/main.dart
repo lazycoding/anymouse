@@ -1,5 +1,5 @@
 import 'package:anymouse_platform/anymouse_platform.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const AnymouseApp());
 
@@ -88,7 +88,10 @@ class _WorkspaceState extends State<Workspace> {
     return ListView(
       padding: const EdgeInsets.all(24),
       children: [
-        Text(labels[selected], style: Theme.of(context).textTheme.headlineMedium),
+        Text(
+          labels[selected],
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         const SizedBox(height: 12),
         const Text('Windows 首发 · 固定单主控 · 受控机本地键鼠优先'),
         const SizedBox(height: 24),
@@ -107,10 +110,7 @@ class _WorkspaceState extends State<Workspace> {
                   SizedBox(height: 16),
                   Tooltip(
                     message: '设备发现与配对将在 M0 后续实现',
-                    child: FilledButton(
-                      onPressed: null,
-                      child: Text('添加设备'),
-                    ),
+                    child: FilledButton(onPressed: null, child: Text('添加设备')),
                   ),
                 ],
               ),
@@ -171,7 +171,8 @@ class _WorkspaceState extends State<Workspace> {
               if (wide) ...[
                 NavigationRail(
                   selectedIndex: selected,
-                  onDestinationSelected: (value) => setState(() => selected = value),
+                  onDestinationSelected: (value) =>
+                      setState(() => selected = value),
                   labelType: NavigationRailLabelType.all,
                   destinations: List.generate(
                     labels.length,
@@ -190,7 +191,8 @@ class _WorkspaceState extends State<Workspace> {
               ? null
               : NavigationBar(
                   selectedIndex: selected,
-                  onDestinationSelected: (value) => setState(() => selected = value),
+                  onDestinationSelected: (value) =>
+                      setState(() => selected = value),
                   destinations: List.generate(
                     labels.length,
                     (index) => NavigationDestination(
